@@ -1,0 +1,50 @@
+[
+  {
+    "pod": "badcmd",
+    "label": "CrashLoopBackOff",
+    "root_cause": "The command 'start-server' specified for the container does not exist in the container image's PATH.",
+    "fix": "Update the pod specification with a valid executable command or arguments."
+  },
+  {
+    "pod": "crasher",
+    "label": "CrashLoopBackOff",
+    "root_cause": "The container command exits immediately with exit code 1 (echo starting; exit 1), causing Kubernetes to repeatedly restart it.",
+    "fix": "Update the container command or application to run continuously instead of exiting immediately."
+  },
+  {
+    "pod": "hungry",
+    "label": "Pending",
+    "root_cause": "The pod cannot be scheduled because the node has insufficient CPU resources to satisfy the container's CPU request of 50 cores.",
+    "fix": "Reduce the CPU request in the pod specification to a value that fits within the available node capacity (e.g., 500m instead of 50 cores), or add more nodes to the cluster."
+  },
+  {
+    "pod": "memhog",
+    "label": "OOMKilled",
+    "root_cause": "The container is attempting to consume 150M of memory via the stress tool, but the memory limit is set to 100Mi, causing the kernel to terminate the process with an Out Of Memory (OOM) error.",
+    "fix": "Increase the memory limit of the container in the pod specification to be greater than 150Mi (e.g., 200Mi), or decrease the memory consumption argument '--vm-bytes' to be within the 100Mi limit."
+  },
+  {
+    "pod": "noconfig",
+    "label": "CreateContainerConfigError",
+    "root_cause": "The container app references a ConfigMap named \"app-settings\" which does not exist in the namespace.",
+    "fix": "Create the missing ConfigMap \"app-settings\" in the appropriate namespace or update the pod configuration to reference an existing ConfigMap."
+  },
+  {
+    "pod": "notready",
+    "label": "NotReady",
+    "root_cause": "The readiness probe is failing because it checks the endpoint http://:80/healthz which returns a 404 status code on a standard nginx image.",
+    "fix": "Update the readiness probe path in the pod specification to point to a valid endpoint or configure nginx to serve the /healthz endpoint."
+  },
+  {
+    "pod": "typo",
+    "label": "ImagePullBackOff",
+    "root_cause": "Failed to pull image \"nginxx:latest\" because the image name contains a typo and the repository does not exist.",
+    "fix": "Correct the image name in the pod specification from \"nginxx:latest\" to \"nginx:latest\" and apply the update."
+  },
+  {
+    "pod": "web",
+    "label": "Running",
+    "root_cause": "The pod container is currently running successfully and is in a healthy state with no active errors.",
+    "fix": "No fix is required as the pod is running normally."
+  }
+]

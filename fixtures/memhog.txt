@@ -1,0 +1,79 @@
+Name:             memhog
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             lab-control-plane/172.18.0.2
+Start Time:       Thu, 10 Dec 2026 09:45:17 +0530
+Labels:           <none>
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.7
+IPs:
+  IP:  10.244.0.7
+Containers:
+  memhog:
+    Container ID:  containerd://74da8cc9c4bb3c2c08e501300bb464d67041a2c816763d668710fa5beebe0f38
+    Image:         polinux/stress
+    Image ID:      docker.io/polinux/stress@sha256:b6144f84f9c15dac80deb48d3a646b55c7043ab1d83ea0a697c09097aaad21aa
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      stress
+    Args:
+      --vm
+      1
+      --vm-bytes
+      150M
+      --vm-hang
+      1
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Wed, 16 Dec 2026 22:53:15 +0530
+      Finished:     Wed, 16 Dec 2026 22:53:15 +0530
+    Ready:          False
+    Restart Count:  138
+    Limits:
+      memory:  100Mi
+    Requests:
+      memory:     100Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-9fqj5 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-9fqj5:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason          Age                     From     Message
+  ----     ------          ----                    ----     -------
+  Warning  BackOff         5d3h (x217 over 6d13h)  kubelet  spec.containers{memhog}: Back-off restarting failed container memhog in pod memhog_default(25aaa38b-993b-4706-bd1f-7b7a3cb98aca)
+  Normal   Pulling         5d3h (x132 over 6d13h)  kubelet  spec.containers{memhog}: Pulling image "polinux/stress"
+  Normal   SandboxChanged  23m                     kubelet  Pod sandbox changed, it will be killed and re-created.
+  Normal   Pulled          23m                     kubelet  spec.containers{memhog}: Successfully pulled image "polinux/stress" in 1.467s (1.467s including waiting). Image size: 4041495 bytes.
+  Normal   Pulled          23m                     kubelet  spec.containers{memhog}: Successfully pulled image "polinux/stress" in 1.408s (1.409s including waiting). Image size: 4041495 bytes.
+  Normal   Pulled          22m                     kubelet  spec.containers{memhog}: Successfully pulled image "polinux/stress" in 1.385s (1.385s including waiting). Image size: 4041495 bytes.
+  Normal   Pulled          21m                     kubelet  spec.containers{memhog}: Successfully pulled image "polinux/stress" in 1.52s (1.52s including waiting). Image size: 4041495 bytes.
+  Normal   Pulled          20m                     kubelet  spec.containers{memhog}: Successfully pulled image "polinux/stress" in 1.445s (1.446s including waiting). Image size: 4041495 bytes.
+  Normal   Started         17m (x6 over 23m)       kubelet  spec.containers{memhog}: Container started
+  Normal   Created         17m (x6 over 23m)       kubelet  spec.containers{memhog}: Container created
+  Normal   Pulled          17m                     kubelet  spec.containers{memhog}: Successfully pulled image "polinux/stress" in 1.611s (1.611s including waiting). Image size: 4041495 bytes.
+  Normal   Pulled          12m                     kubelet  spec.containers{memhog}: Successfully pulled image "polinux/stress" in 1.707s (1.707s including waiting). Image size: 4041495 bytes.
+  Normal   Pulling         2m3s (x9 over 23m)      kubelet  spec.containers{memhog}: Pulling image "polinux/stress"
+  Warning  BackOff         35s (x24 over 23m)      kubelet  spec.containers{memhog}: Back-off restarting failed container memhog in pod memhog_default(25aaa38b-993b-4706-bd1f-7b7a3cb98aca)

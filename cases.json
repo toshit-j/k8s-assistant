@@ -31,7 +31,7 @@
   },
   {
     "pod": "notready",
-    "label": "Running, 0/1 Ready",
+    "label": "NotReady",
     "root_cause": "the /healthz endpoint in readiness probe does not exist in nginx image",
     "fix": "remove the readiness probe or update to an existing endpoint in nginx image"
   },

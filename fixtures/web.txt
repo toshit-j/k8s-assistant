@@ -1,0 +1,56 @@
+Name:             web
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             lab-control-plane/172.18.0.2
+Start Time:       Thu, 03 Dec 2026 17:45:30 +0530
+Labels:           run=web
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.9
+IPs:
+  IP:  10.244.0.9
+Containers:
+  web:
+    Container ID:   containerd://af07cb781007a41b0d53483c684c6e3d3e7dcf8a47c2402287c9c877379ef8d8
+    Image:          nginx:1.27
+    Image ID:       docker.io/library/nginx@sha256:6784fb0834aa7dbbe12e3d7471e69c290df3e6ba810dc38b34ae33d3c1c05f7d
+    Port:           <none>
+    Host Port:      <none>
+    State:          Running
+      Started:      Wed, 16 Dec 2026 22:32:00 +0530
+    Last State:     Terminated
+      Reason:       Unknown
+      Exit Code:    255
+      Started:      Thu, 10 Dec 2026 09:42:48 +0530
+      Finished:     Wed, 16 Dec 2026 22:31:53 +0530
+    Ready:          True
+    Restart Count:  4
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-ffbnm (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-ffbnm:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason          Age   From     Message
+  ----    ------          ----  ----     -------
+  Normal  SandboxChanged  23m   kubelet  Pod sandbox changed, it will be killed and re-created.
+  Normal  Pulled          23m   kubelet  spec.containers{web}: Container image "nginx:1.27" already present on machine and can be accessed by the pod
+  Normal  Created         23m   kubelet  spec.containers{web}: Container created
+  Normal  Started         23m   kubelet  spec.containers{web}: Container started

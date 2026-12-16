@@ -1,0 +1,59 @@
+Name:             notready
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             lab-control-plane/172.18.0.2
+Start Time:       Thu, 10 Dec 2026 09:45:17 +0530
+Labels:           <none>
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.2
+IPs:
+  IP:  10.244.0.2
+Containers:
+  web:
+    Container ID:   containerd://2b5e263e95cf085a46954c29a14adbe067872186684e53e353ab56f34d058676
+    Image:          nginx:1.27
+    Image ID:       docker.io/library/nginx@sha256:6784fb0834aa7dbbe12e3d7471e69c290df3e6ba810dc38b34ae33d3c1c05f7d
+    Port:           <none>
+    Host Port:      <none>
+    State:          Running
+      Started:      Wed, 16 Dec 2026 22:31:59 +0530
+    Last State:     Terminated
+      Reason:       Unknown
+      Exit Code:    255
+      Started:      Thu, 10 Dec 2026 09:45:18 +0530
+      Finished:     Wed, 16 Dec 2026 22:31:53 +0530
+    Ready:          False
+    Restart Count:  1
+    Readiness:      http-get http://:80/healthz delay=0s timeout=1s period=5s successThreshold=1 failureThreshold=3
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-g856c (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-g856c:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason          Age                      From     Message
+  ----     ------          ----                     ----     -------
+  Warning  Unhealthy       5d3h (x3210 over 6d13h)  kubelet  spec.containers{web}: Readiness probe failed: HTTP probe failed with statuscode: 404
+  Normal   SandboxChanged  23m                      kubelet  Pod sandbox changed, it will be killed and re-created.
+  Normal   Pulled          23m                      kubelet  spec.containers{web}: Container image "nginx:1.27" already present on machine and can be accessed by the pod
+  Normal   Created         23m                      kubelet  spec.containers{web}: Container created
+  Normal   Started         23m                      kubelet  spec.containers{web}: Container started
+  Warning  Unhealthy       3m11s (x250 over 23m)    kubelet  spec.containers{web}: Readiness probe failed: HTTP probe failed with statuscode: 404

@@ -1,0 +1,55 @@
+Name:             typo
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             lab-control-plane/172.18.0.2
+Start Time:       Thu, 03 Dec 2026 17:45:30 +0530
+Labels:           run=typo
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.0.5
+IPs:
+  IP:  10.244.0.5
+Containers:
+  typo:
+    Container ID:   
+    Image:          nginxx:latest
+    Image ID:       
+    Port:           <none>
+    Host Port:      <none>
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-rf8wk (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-rf8wk:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason          Age                      From     Message
+  ----     ------          ----                     ----     -------
+  Normal   BackOff         5d3h (x1137 over 6d13h)  kubelet  spec.containers{typo}: Back-off pulling image "nginxx:latest"
+  Warning  Failed          5d3h (x1137 over 6d13h)  kubelet  spec.containers{typo}: Error: ImagePullBackOff
+  Normal   SandboxChanged  23m                      kubelet  Pod sandbox changed, it will be killed and re-created.
+  Normal   Pulling         20m (x5 over 23m)        kubelet  spec.containers{typo}: Pulling image "nginxx:latest"
+  Warning  Failed          20m (x5 over 23m)        kubelet  spec.containers{typo}: Failed to pull image "nginxx:latest": failed to pull and unpack image "docker.io/library/nginxx:latest": failed to resolve reference "docker.io/library/nginxx:latest": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+  Warning  Failed          20m (x5 over 23m)        kubelet  spec.containers{typo}: Error: ErrImagePull
+  Normal   BackOff         3m14s (x85 over 23m)     kubelet  spec.containers{typo}: Back-off pulling image "nginxx:latest"
+  Warning  Failed          3m14s (x85 over 23m)     kubelet  spec.containers{typo}: Error: ImagePullBackOff
